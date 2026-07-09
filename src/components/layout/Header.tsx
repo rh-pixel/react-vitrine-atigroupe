@@ -1,0 +1,31 @@
+
+import './Header.css';
+
+
+export default function Header() {
+
+  return (
+
+  <header className="site-header">
+    <a href="#" className="brand" aria-label="Atigroupe accueil">
+
+      <svg className="cube" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
+        <polygon points="50,5 95,30 50,55 5,30" fill="#bcd0d6"/>
+        <polygon points="5,30 50,55 50,95 5,70" fill="#7b979f"/>
+        <polygon points="95,30 50,55 50,95 95,70" fill="#3b5a68"/>
+      </svg>
+      <span className="brand-text">
+        <span className="brand-name">ATIGROUPE</span>
+        <span className="brand-sub">CENTRE DE FORMATION</span>
+      </span>
+    </a>
+    <nav className="site-nav" aria-label="Navigation principale">
+      <a href="#qui">Qui sommes-nous</a>
+      <a href="#solutions">Nos solutions</a>
+      <a href="#valeurs">Nos valeurs</a>
+      <a href="#plaquette">Plaquette</a>
+      <a href="#hub" className="pill pill-primary">Espace Hub</a>
+    </nav>
+  </header>
+  );
+}

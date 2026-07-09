@@ -1,0 +1,61 @@
+/* ── 5. HEADER ──────────────────────────────────────────────── */
+
+.site-header {
+  background: #fff;
+  box-shadow: var(--shadow-header);
+  border-bottom: 1px dotted var(--ati-border);
+  padding: 18px var(--container-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cube { display: block; flex: 0 0 auto; }
+.brand-text {
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--ati-petrol-900);
+}
+.brand-sub {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--ati-petrol-700);
+}
+.brand-name--light { color: #fff; }
+.brand-sub--light  { color: rgba(255,255,255,0.7); }
+
+.site-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.site-nav a {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ati-petrol-900);
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s;
+}
+.site-nav a:not(.pill):hover { border-bottom-color: var(--ati-petrol-700); }
