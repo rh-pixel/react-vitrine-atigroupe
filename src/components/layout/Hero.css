@@ -1,0 +1,176 @@
+.splash {
+  position: relative;
+  min-height: 720px;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/hero-chantier.jpg') center/cover;
+  animation: kenburns 14s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+.splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-petrol);
+  z-index: 1;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--container-pad);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+}
+
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.eyebrow-row .hairline {
+  width: 56px;
+  height: 1px;
+  background: rgba(255,255,255,0.5);
+}
+.eyebrow-row .eyebrow {
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.25em;
+}
+
+.hero-title {
+  font-size: 84px;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-transform: uppercase;
+}
+.hero-title em {
+  font-style: italic;
+  text-transform: none;
+  color: var(--brand-accent);
+  font-weight: 500;
+}
+
+.rotator {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.95);
+  margin-top: 28px;
+  min-height: 1.4em;
+  border-left: 3px solid var(--brand-accent);
+  padding-left: 18px;
+}
+
+.lede {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+  max-width: 520px;
+  margin: 28px 0 36px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ── 7. L-BRACKET (motif plaquette) ─────────────────────────── */
+
+.lbracket {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+.lbracket-tl {
+  top: 0; left: 0;
+  width: 88px; height: 88px;
+  border-top: 10px solid var(--brand-accent);
+  border-left: 10px solid var(--brand-accent);
+}
+.lbracket-br {
+  bottom: 0; right: 0;
+  width: 64px; height: 64px;
+  border-bottom: 8px solid var(--brand-accent);
+  border-right: 8px solid var(--brand-accent);
+}
+/* ── 8. SESSION CARD (carte stats du splash) ────────────────── */
+
+.session-card {
+  background: rgba(13, 58, 74, 0.55);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 32px;
+  position: relative;
+}
+.session-cube {
+  position: absolute;
+  top: -14px;
+  left: 32px;
+  background: var(--ati-petrol-900);
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+}
+.session-meta {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 14px;
+}
+.session-title {
+  color: #fff;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.session-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 24px;
+}
+.session-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.stat-n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.stat-l {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-top: 8px;
+}

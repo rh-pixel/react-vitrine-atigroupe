@@ -1,0 +1,48 @@
+/* ── 11. ABOUT ──────────────────────────────────────────────── */
+
+.about {
+  background: #fff;
+  padding: 80px var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+  border-top: 1px dotted var(--ati-border);
+  position: relative;
+}
+.about-photo {
+  aspect-ratio: 4/5;
+  width: 30rem;
+  background: url('../../assets/photo-equipe.jpg') center/cover;
+  position: relative;
+}
+.about-photo .lb-tl {
+  position: absolute; top: 0; left: 0;
+  width: 64px; height: 64px;
+  border-top: 8px solid var(--brand-accent);
+  border-left: 8px solid var(--brand-accent);
+}
+.about-photo .lb-br {
+  position: absolute; bottom: 0; right: 0;
+  width: 64px; height: 64px;
+  border-bottom: 8px solid var(--brand-accent);
+  border-right: 8px solid var(--brand-accent);
+}
+.about-text .section-title { font-size: 44px; margin-bottom: 20px; line-height: 1.05; }
+.about-quote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--ati-petrol-900);
+  margin: 24px 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--brand-accent);
+}
+.about-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+  max-width: 480px;
+}
+.about-text .pill { margin-top: 16px; }
