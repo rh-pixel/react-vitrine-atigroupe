@@ -15,7 +15,7 @@ export default function Footer() {
             <polygon points="95,30 50,55 50,95 95,70" fill="#7b979f"/>
           </svg>
           <span className="brand-text">
-            <span className="brand-name brand-name--light">ATIGROUPE</span>
+            <span >ATIGROUPE</span>
             <span className="brand-sub brand-sub--light">CENTRE DE FORMATION</span>
           </span>
         </a>
