@@ -23,47 +23,32 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  z-index: 10;
+  gap: 10px;
 }
-.cube { 
-  display: block; 
-  flex: 0 0 auto; 
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: transform;
-}
-.brand:hover .cube {
-  transform: rotate(12deg) scale(1.08);
-}
-
+.cube { display: block; flex: 0 0 auto; }
 .brand-text {
   line-height: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
-
 .brand-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 19px;
+  font-size: 18px;
   letter-spacing: 0.04em;
   color: var(--ati-petrol-900);
-  transition: color 0.2s;
 }
-.brand:hover .brand-name {
-  color: var(--ati-petrol-700);
-}
-
 .brand-sub {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 10px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.25em;
   color: var(--ati-petrol-700);
-  text-transform: uppercase;
 }
+.brand-name--light { color: #fff; }
+.brand-sub--light  { color: rgba(255,255,255,0.7); }
+
 
 /* Navigation Desktop */
 .site-nav {
@@ -89,6 +74,31 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 15px rgba(230, 126, 34, 0.3);
 }
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ati-petrol-900);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ati-petrol-900), var(--ati-petrol-300));
+  transition: width 0.3s ease;
+}
+/* .site-nav a:hover { color: var(--brand-accent); } */
+.site-nav a:hover::after { width: 100%; }
+.site-nav a i { font-size: 0.875rem; color: inherit; }
 
 /* Hamburger */
 .hamburger {

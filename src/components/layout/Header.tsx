@@ -31,13 +31,12 @@ export default function Header() {
         <a href="#solutions" onClick={() => setIsMenuOpen(false)}>Nos solutions</a>
         <a href="#valeurs" onClick={() => setIsMenuOpen(false)}>Nos valeurs</a>
         <a href="#plaquette" onClick={() => setIsMenuOpen(false)}>Plaquette</a>
-        <a 
-          href="#hub" 
+        <button 
           className="pill pill-primary"
           onClick={() => setIsMenuOpen(false)}
         >
           Espace Hub
-        </a>
+        </button>
       </nav>
 
       {/* Hamburger Button */}
