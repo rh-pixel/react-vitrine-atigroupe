@@ -1,6 +1,6 @@
 .splash {
   position: relative;
-  min-height: 720px;
+  min-height: 640px;
   color: #fff;
   overflow: hidden;
   display: flex;
@@ -176,4 +176,29 @@
   text-transform: uppercase;
   color: rgba(255,255,255,0.65);
   margin-top: 8px;
+}
+
+@media (max-width: 992px) {
+  .splash-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .session-card {
+    margin: 0 auto;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .splash {
+    min-height: 580px;
+    padding-top: 80px;
+  }
+  
+  .cta-row {
+    flex-direction: column;
+    align-items: center;
+  }
 }
