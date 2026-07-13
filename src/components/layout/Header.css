@@ -80,6 +80,7 @@
   align-items: center;
   gap: 0.25rem;
   color: var(--ati-petrol-900);
+  cursor: pointer;
   font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.3s ease;
@@ -99,6 +100,15 @@
 /* .site-nav a:hover { color: var(--brand-accent); } */
 .site-nav a:hover::after { width: 100%; }
 .site-nav a i { font-size: 0.875rem; color: inherit; }
+
+.nav-btn:hover, .nav-btn.active {
+  color: var(--ati-petrol-700);
+}
+
+.nav-btn.active::after,
+.nav-btn:hover::after {
+  left: 10%; right: 10%;
+}
 
 /* Hamburger */
 .hamburger {

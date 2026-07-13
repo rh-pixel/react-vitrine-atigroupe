@@ -1,10 +1,13 @@
 import './Variables.css';
 import './NavFormation.css';
+import NavFormation from './NavFormation';
 
 export default function Formations() {
   return (
     <section className="formations animate-on-scroll" id="solutions">
+      
       <header className="formations-head">
+        <NavFormation />
         <div>
           <div className="cube-row">
             <svg

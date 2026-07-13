@@ -10,11 +10,16 @@
   border-top: 1px dotted var(--ati-border);
   position: relative;
 }
+
+/* Photo */
 .about-photo {
   aspect-ratio: 4/5;
-  width: 30rem;
+  width: 100%;
+  max-width: 30rem;
   background: url('../../assets/photo-equipe.jpg') center/cover;
   position: relative;
+  border-radius: 8px;
+  overflow: hidden;
 }
 .about-photo .lb-tl {
   position: absolute; top: 0; left: 0;
@@ -28,21 +33,58 @@
   border-bottom: 8px solid var(--brand-accent);
   border-right: 8px solid var(--brand-accent);
 }
-.about-text .section-title { font-size: 44px; margin-bottom: 20px; line-height: 1.05; }
+
+/* Texte */
+.about-text .section-title { 
+  font-size: clamp(36px, 5vw, 44px); 
+  margin-bottom: 20px; 
+  line-height: 1.05; 
+}
+
 .about-quote {
   font-family: var(--font-body);
   font-style: italic;
-  font-size: 22px;
+  font-size: clamp(18px, 2.8vw, 22px);
   line-height: 1.5;
   color: var(--ati-petrol-900);
   margin: 24px 0;
   padding-left: 18px;
   border-left: 3px solid var(--brand-accent);
 }
+
 .about-text p {
   font-size: 15px;
   line-height: 1.7;
   margin-bottom: 14px;
   max-width: 480px;
 }
-.about-text .pill { margin-top: 16px; }
+
+.about-text .pill { 
+  margin-top: 16px; 
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+  
+  .about-photo {
+    margin: 0 auto;
+    max-width: 420px;
+  }
+  
+  .about-text p {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding: 60px var(--container-pad);
+  }
+}

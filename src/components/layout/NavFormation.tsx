@@ -1,7 +1,6 @@
 import './NavFormation.css'
 export default function NavFormation() {
     return (
-
         <nav className="domain-rail" id="domain-rail" aria-label="Domaines de formation">
             <button className="domain-btn is-active" data-domain="batiment" type="button">
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -39,6 +38,6 @@ export default function NavFormation() {
                 </svg>
                 <span>PHOTO</span>
             </button>
-        </nav>
+        </nav>   
     )
 }

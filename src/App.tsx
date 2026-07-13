@@ -5,28 +5,28 @@ import Footer from './components/layout/Footer'
 import Formations from './components/layout/Formations'
 import Header from './components/layout/Header'
 import Hero from './components/layout/Hero'
-import NavFormation from './components/layout/NavFormation'
 import Partners from './components/layout/Partners'
+import { NavigationProvider } from './hooks/NavigationContext'
 function App() {
 
   return (
-    <div className="app">
+    <NavigationProvider>
+      <div className="app">
 
-      <Header />
+        <Header />
 
-      <Hero />
+        <Hero />
 
-      <NavFormation />
+        <About />
 
-      <Formations />
+        <Formations />     
 
-      <About />
+        <Partners />
 
-      <Partners />
-
-      <Footer />
+        <Footer />
 
     </div>
+    </NavigationProvider>
   )
 }
 

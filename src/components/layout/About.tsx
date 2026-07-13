@@ -3,7 +3,7 @@ import './About.css';
 
 export default function About(){
   return (
-    <section className="about animate-on-scroll" id="qui">
+    <section className="about animate-on-scroll" id="about">
       <div className="about-photo">
         <div className="lb-tl" aria-hidden="true"></div>
         <div className="lb-br" aria-hidden="true"></div>
