@@ -8,7 +8,7 @@ export default function Header() {
   //const [isMenuOpen, setIsMenuOpen] = useState(false);
   
 
-  const [scrolled, setScrolled] = useState(false);
+  //const [scrolled, setScrolled] = useState(false);
   const { navigateTo } = useNavigation();
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -17,7 +17,6 @@ export default function Header() {
 
   useEffect(() => {
  const onScroll = () => {
-      setScrolled(window.scrollY > 40);
       
       const sections = navLinks.map(l => document.getElementById(l.id));
       const current = sections.find(s => {

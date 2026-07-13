@@ -4,10 +4,11 @@ import NavFormation from './NavFormation';
 
 export default function Formations() {
   return (
+    
     <section className="formations animate-on-scroll" id="solutions">
-      
+      <NavFormation />
       <header className="formations-head">
-        <NavFormation />
+        
         <div>
           <div className="cube-row">
             <svg
@@ -34,6 +35,9 @@ export default function Formations() {
       </header>
 
       <div className="formations-grid" id="formations-grid"></div>
+      
     </section>
+
+    
   );
 }
