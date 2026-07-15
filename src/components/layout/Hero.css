@@ -54,11 +54,12 @@
 }
 
 .hero-title {
-  font-size: 84px;
+  font-size: clamp(40px, 11vw, 84px);
   line-height: 0.95;
   letter-spacing: -0.025em;
   color: #fff;
   text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 .hero-title em {
   font-style: italic;
@@ -70,7 +71,7 @@
 .rotator {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 26px;
+  font-size: clamp(18px, 5vw, 26px);
   letter-spacing: 0.15em;
   color: rgba(255,255,255,0.95);
   margin-top: 28px;
@@ -81,7 +82,7 @@
 
 .lede {
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: clamp(15px, 2.4vw, 18px);
   line-height: 1.6;
   color: rgba(255,255,255,0.85);
   max-width: 520px;
