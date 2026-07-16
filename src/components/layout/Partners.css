@@ -1,18 +1,33 @@
 .partners {
-  padding: 70px var(--container-pad);
-  background: var(--ati-surface-2);
-  border-top: 1px solid var(--ati-border);
+  padding: var(--section-pad) 0;
+  background: var(--ati-petrol-950);
+  position: relative;
   overflow: hidden;
+}
+.partners::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
 }
 
 .partners-head {
   text-align: center;
   margin-bottom: 48px;
+  position: relative;
+  padding: 0 var(--container-pad);
 }
-.partners-head .eyebrow { 
-  display: block; 
-  margin-bottom: 10px; 
+.partners-head .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--brand-accent-soft);
 }
+.partners-head .section-title { color: #fff; }
+.partners-head .section-title em { color: var(--brand-accent-soft); }
 
 /* Looping Container */
 .partners-loop {
@@ -20,12 +35,14 @@
   width: 100%;
   overflow: hidden;
   padding: 20px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .partners-track {
   display: flex;
-  gap: 32px;
-  animation: loop-horizontal 35s linear infinite;
+  gap: 24px;
+  animation: loop-horizontal 38s linear infinite;
   width: max-content;
 }
 
@@ -43,42 +60,44 @@
   }
 }
 
-/* Design des cartes partenaires amélioré */
+/* Cartes partenaires */
 .partner {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 28px 32px;
-  min-width: 180px;
-  background: #fff;
-  border: 1px solid var(--ati-border);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(13, 58, 74, 0.06);
-  transition: all var(--transition-medium);
+  padding: 28px 34px;
+  min-width: 190px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  transition: transform var(--transition-medium),
+              border-color var(--transition-medium),
+              background var(--transition-medium);
 }
 
 .partner:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(13, 58, 74, 0.12);
+  background: rgba(255, 255, 255, 0.07);
   border-color: var(--brand-accent);
 }
 
 .partner-mono {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 28px;
   letter-spacing: 0.02em;
-  color: var(--ati-petrol-700);
+  color: #fff;
 }
 
 .partner-name {
   font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ati-ink);
+  color: rgba(255, 255, 255, 0.85);
   text-align: center;
 }
 
@@ -86,14 +105,14 @@
   font-family: var(--font-body);
   font-style: italic;
   font-size: 12px;
-  color: var(--ati-muted);
+  color: rgba(255, 255, 255, 0.5);
   text-align: center;
 }
 
 /* Responsive */
 @media (max-width: 640px) {
   .partner {
-    min-width: 160px;
-    padding: 24px 20px;
+    min-width: 168px;
+    padding: 24px 22px;
   }
 }

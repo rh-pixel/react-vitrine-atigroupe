@@ -1,66 +1,18 @@
 /* ============================================================
-   ATIGROUPE · Vitrine V6 · Direction A "Classique Aticube"
+   ATIGROUPE · Vitrine — feuille de base
    ─────────────────────────────────────────────────────────────
-   Stylesheet structuré pour édition VS Code.
-   Stack design system Aticube :
-     • Typo  : Montserrat (display/UI) + Lora (body/italic accent)
-     • Color : pétrole (--ati-petrol-*) + neutres
-     • Motif : cube isométrique, L-brackets, overlay pétrole .72
+   Direction : éditorial industriel.
+     • Typo  : Bricolage Grotesque (display) · Archivo (UI)
+               · Fraunces (corps + italiques)
+     • Color : pétrole profond + accent ocre
+   Les tokens font autorité dans components/layout/Variables.css.
    ============================================================ */
 
 
-/* ── 1. TOKENS ──────────────────────────────────────────────── */
-
-:root {
-  /* Palette pétrole */
-  --ati-petrol-900: #0d3a4a;
-  --ati-petrol-700: #1a5f7a;
-  --ati-petrol-500: #3b5a68;
-  --ati-petrol-300: #7b979f;
-  --ati-petrol-200: #bcd0d6;
-  --ati-petrol-100: #e6edef;
-
-  /* Neutres */
-  --ati-ink: #2b2b2b;
-  --ati-ink-soft: #555;
-  --ati-muted: #888;
-  --ati-border: #d8d8d8;
-  --ati-rule: #ececec;
-  --ati-surface: #ffffff;
-  --ati-surface-2: #f6f4ef;
-
-  /* Accent — pour passer en "or" : changer ces deux variables */
-  --brand-accent: var(--ati-petrol-700);
-  --brand-accent-deep: var(--ati-petrol-900);
-
-  /* Type */
-  --font-display: 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Lora', Georgia, serif;
-  --font-ui: 'Montserrat', system-ui, sans-serif;
-
-  /* Tracking */
-  --tracking-mega:  0.25em;
-  --tracking-wide:  0.15em;
-  --tracking-snug:  0.05em;
-  --tracking-tight: -0.02em;
-
-  /* Élévation */
-  --shadow-tile:   0 4px 12px rgba(0,0,0,0.10);
-  --shadow-tile-hover: 0 16px 36px rgba(13,58,74,0.15);
-  --shadow-header: 0 1px 20px rgba(0,0,0,0.10);
-
-  /* Overlay pétrole (signature Aticube) */
-  --overlay-petrol: rgba(26, 95, 122, 0.72);
-
-  /* Rythme */
-  --container-pad: 56px;
-  --container-max: 1280px;
-}
-
-
-/* ── 2. RESET & BASE ────────────────────────────────────────── */
+/* ── 1. RESET & BASE ────────────────────────────────────────── */
 
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--font-ui);
@@ -69,11 +21,12 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
-::selection { background: var(--ati-petrol-700); color: #fff; }
+::selection { background: var(--brand-accent); color: #fff; }
 
 
 /* ── 3. TYPOGRAPHIE GÉNÉRIQUE ───────────────────────────────── */
@@ -81,9 +34,9 @@ button { font: inherit; }
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--ati-petrol-900);
-  letter-spacing: var(--tracking-tight);
-  font-weight: 700;
-  line-height: 1.05;
+  letter-spacing: var(--tracking-title);
+  font-weight: 800;
+  line-height: 1.02;
   margin: 0;
 }
 
@@ -106,22 +59,24 @@ p {
   font-weight: 700;
   letter-spacing: var(--tracking-mega);
   text-transform: uppercase;
-  color: var(--ati-petrol-700);
+  color: var(--brand-accent-deep);
 }
 .eyebrow-bottom-mg { margin-bottom: 16px; display: block; }
 
 .section-title {
-  font-size: 48px;
+  font-size: clamp(34px, 5.4vw, 54px);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-title);
+  font-weight: 800;
 }
 .section-title em {
   font-style: italic;
   text-transform: none;
   color: var(--brand-accent);
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
-.section-title.small { font-size: 32px; }
+.section-title.small { font-size: clamp(28px, 4vw, 36px); }
 
 
 /* ── 4. COMPOSANTS — PILL (CTA) ─────────────────────────────── */
@@ -130,7 +85,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 26px;
+  padding: 15px 28px;
   border-radius: 999px;
   font-family: var(--font-ui);
   font-weight: 700;
@@ -140,23 +95,35 @@ p {
   border: 1.5px solid transparent;
   cursor: pointer;
   text-decoration: none;
-  transition: background .2s cubic-bezier(.33,0,.2,1),
-              color .2s, border-color .2s;
+  transition: background var(--transition-fast),
+              color var(--transition-fast),
+              border-color var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
 }
+.pill:hover { transform: translateY(-2px); }
+.pill:active { transform: translateY(0); }
+
 .pill-primary {
   background: var(--brand-accent);
   color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(181, 97, 27, 0.9);
 }
-.pill-primary:hover { background: var(--brand-accent-deep); }
+.pill-primary:hover {
+  background: var(--brand-accent-deep);
+  box-shadow: 0 16px 30px -14px rgba(181, 97, 27, 0.95);
+}
 
 .pill-ghost {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
-  border-color: rgba(255,255,255,0.45);
+  border-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(4px);
 }
 .pill-ghost:hover {
-  background: rgba(255,255,255,1);
+  background: #fff;
   color: var(--ati-petrol-900);
+  border-color: #fff;
 }
 
 .pill-outline {
@@ -165,10 +132,10 @@ p {
   border-color: var(--ati-border);
 }
 .pill-outline:hover {
-  background: var(--ati-petrol-700);
+  background: var(--ati-petrol-900);
   color: #fff;
-  border-color: var(--ati-petrol-700);
+  border-color: var(--ati-petrol-900);
 }
 
 /* Pill sizing inside header */
-.site-nav .pill { font-size: 11px; padding: 10px 20px; }
+.site-nav .pill { font-size: 11px; padding: 11px 22px; }
