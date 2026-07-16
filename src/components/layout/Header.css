@@ -1,22 +1,25 @@
 /* ── 5. HEADER ──────────────────────────────────────────────── */
 
 .site-header {
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(13, 58, 74, 0.06);
-  border-bottom: none;
-  padding: 18px var(--container-pad);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: var(--shadow-header);
+  border-bottom: 1px solid var(--ati-rule);
+  padding: 16px var(--container-pad);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
   position: sticky;
   top: 0;
   z-index: 100;
-  transition: all 0.3s ease;
+  transition: padding var(--transition-medium), box-shadow var(--transition-medium);
 }
 
 .site-header.scrolled {
-  box-shadow: 0 4px 16px rgba(13, 58, 74, 0.12);
-  padding: 16px var(--container-pad);
+  box-shadow: 0 6px 24px -12px rgba(13, 58, 74, 0.28);
+  padding: 12px var(--container-pad);
 }
 
 /* Logo */
@@ -52,19 +55,19 @@
 .brand-name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.06em;
+  font-size: 17px;
+  letter-spacing: 0.04em;
   color: var(--ati-petrol-900);
   transition: color 0.2s ease;
 }
 
 .brand-sub {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 9px;
   letter-spacing: 0.3em;
-  color: var(--ati-petrol-700);
-  opacity: 0.9;
+  color: var(--brand-accent-deep);
+  opacity: 0.95;
 }
 
 .brand-name--light { color: #fff; }
@@ -82,21 +85,24 @@
 .site-nav .pill-primary {
   background: var(--brand-accent);
   color: #fff;
-  padding: 12px 28px;
-  border-radius: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
   transition: all var(--transition-medium);
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.2);
+  box-shadow: 0 10px 22px -12px rgba(181, 97, 27, 0.9);
   border: none;
   cursor: pointer;
 }
 
 .site-nav .pill-primary:hover {
-  background: #d96c1b;
+  background: var(--brand-accent-deep);
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(230, 126, 34, 0.35);
+  box-shadow: 0 14px 26px -12px rgba(181, 97, 27, 0.95);
 }
 
 .site-nav a {
@@ -105,13 +111,14 @@
   gap: 0.25rem;
   color: var(--ati-petrol-900);
   cursor: pointer;
-  font-size: 0.95rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
   font-weight: 600;
-  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+  transition: color 0.25s ease;
   position: relative;
   padding: 8px 0;
   text-decoration: none;
-  letter-spacing: 0.01em;
 }
 
 .site-nav a::after {

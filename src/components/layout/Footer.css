@@ -1,41 +1,52 @@
 /* ── 13. FOOTER ─────────────────────────────────────────────── */
 
 .site-footer {
-  background: var(--ati-petrol-900);
-  color: rgba(255,255,255,0.65);
-  padding: 56px var(--container-pad);
+  background: var(--ati-petrol-950);
+  color: rgba(255, 255, 255, 0.65);
+  padding: clamp(48px, 7vw, 72px) var(--container-pad) 40px;
+  border-top: 3px solid var(--brand-accent);
 }
 
 /* Responsive Grid */
 .footer-row-1 {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 40px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-brand {
   display: flex;
   flex-direction: column;
 }
+.footer-brand .brand-text > span:first-child {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
 
 .footer-blurb {
-  margin-top: 16px;
+  margin-top: 18px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
-  color: rgba(255,255,255,0.55);
-  max-width: 280px;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 300px;
 }
 
 .footer-col h4 {
-  color: #fff;
+  color: var(--brand-accent-soft);
+  font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .footer-link {
@@ -56,12 +67,14 @@
 .footer-row-2 {
   display: flex;
   justify-content: space-between;
-  padding-top: 24px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-top: 26px;
   font-family: var(--font-ui);
   font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255, 255, 255, 0.4);
   flex-wrap: wrap;
   gap: 12px;
 }

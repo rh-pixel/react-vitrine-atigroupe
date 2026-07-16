@@ -1,6 +1,6 @@
 .splash {
   position: relative;
-  min-height: 640px;
+  min-height: clamp(600px, 92vh, 860px);
   color: #fff;
   overflow: hidden;
   display: flex;
@@ -10,7 +10,7 @@
   position: absolute;
   inset: 0;
   background: url('../../assets/hero-chantier.jpg') center/cover;
-  animation: kenburns 16s ease-in-out infinite alternate;
+  animation: kenburns 22s ease-in-out infinite alternate;
   will-change: transform;
 }
 @keyframes kenburns {
@@ -18,21 +18,37 @@
   50%  { transform: scale(1.08) translate(8px, -6px); }
   100% { transform: scale(1.14) translate(-4px, 4px); }
 }
+/* Overlay pétrole + halo ocre latéral (profondeur). */
 .splash::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--overlay-petrol);
+  background:
+    radial-gradient(120% 80% at 82% 12%, rgba(217, 127, 46, 0.20), transparent 55%),
+    var(--overlay-petrol);
   z-index: 1;
+}
+/* Grille technique + grain discrets sur le visuel. */
+.splash-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(130% 100% at 78% 10%, #000 0%, transparent 62%);
 }
 
 .splash-content {
   position: relative;
   z-index: 2;
-  padding: 0 var(--container-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 120px var(--container-pad) 96px;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 56px;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: clamp(40px, 6vw, 72px);
   align-items: center;
   width: 100%;
 }
@@ -41,51 +57,55 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
 .eyebrow-row .hairline {
   width: 56px;
-  height: 1px;
-  background: rgba(255,255,255,0.5);
+  height: 2px;
+  background: var(--brand-accent);
 }
 .eyebrow-row .eyebrow {
-  color: rgba(255,255,255,0.85);
-  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: var(--tracking-mega);
 }
 
 .hero-title {
-  font-size: 84px;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8.5vw, 104px);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-title);
   color: #fff;
   text-transform: uppercase;
+  text-shadow: 0 2px 40px rgba(8, 38, 47, 0.35);
 }
 .hero-title em {
+  font-family: var(--font-body);
   font-style: italic;
   text-transform: none;
-  color: var(--brand-accent);
+  color: var(--brand-accent-soft);
   font-weight: 500;
 }
 
 .rotator {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 26px;
-  letter-spacing: 0.15em;
-  color: rgba(255,255,255,0.95);
-  margin-top: 28px;
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing: var(--tracking-wide);
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 30px;
   min-height: 1.4em;
   border-left: 3px solid var(--brand-accent);
   padding-left: 18px;
+  text-transform: uppercase;
 }
 
 .lede {
   font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.85);
-  max-width: 520px;
-  margin: 28px 0 36px;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 540px;
+  margin: 30px 0 38px;
 }
 
 .cta-row {
@@ -94,7 +114,7 @@
   flex-wrap: wrap;
 }
 
-/* ── 7. L-BRACKET (motif plaquette) ─────────────────────────── */
+/* ── L-BRACKET (motif plaquette) ───────────────────────────── */
 
 .lbracket {
   position: absolute;
@@ -102,32 +122,37 @@
   z-index: 3;
 }
 .lbracket-tl {
-  top: 0; left: 0;
-  width: 88px; height: 88px;
-  border-top: 10px solid var(--brand-accent);
-  border-left: 10px solid var(--brand-accent);
+  top: 28px; left: 28px;
+  width: 72px; height: 72px;
+  border-top: 3px solid var(--brand-accent);
+  border-left: 3px solid var(--brand-accent);
 }
 .lbracket-br {
-  bottom: 0; right: 0;
-  width: 64px; height: 64px;
-  border-bottom: 8px solid var(--brand-accent);
-  border-right: 8px solid var(--brand-accent);
+  bottom: 28px; right: 28px;
+  width: 56px; height: 56px;
+  border-bottom: 3px solid var(--brand-accent);
+  border-right: 3px solid var(--brand-accent);
 }
 
-/* ── 8. SESSION CARD ────────────────── */
+/* ── SESSION CARD (verre pétrole) ──────────────────────────── */
 
 .session-card {
-  background: rgba(13, 58, 74, 0.55);
-  border: 1px solid rgba(255,255,255,0.18);
-  padding: 32px;
+  background: linear-gradient(160deg, rgba(18, 78, 99, 0.55), rgba(8, 38, 47, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 34px 32px;
   position: relative;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
 }
 .session-cube {
   position: absolute;
-  top: -14px;
-  left: 32px;
-  background: var(--ati-petrol-900);
-  padding: 0 6px;
+  top: -16px;
+  left: 30px;
+  background: var(--ati-petrol-950);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 6px 8px;
   display: flex;
   align-items: center;
 }
@@ -137,36 +162,46 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
+  color: var(--brand-accent-soft);
   margin-bottom: 14px;
 }
 .session-title {
+  font-family: var(--font-display);
   color: #fff;
-  font-size: 26px;
-  letter-spacing: -0.01em;
+  font-size: 30px;
+  letter-spacing: var(--tracking-tight);
   margin-bottom: 6px;
 }
 .session-sub {
   font-family: var(--font-body);
   font-style: italic;
-  font-size: 14px;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 24px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 26px;
 }
 .session-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px 28px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255,255,255,0.15);
+  gap: 24px 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 .stat-n {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 40px;
+  font-weight: 800;
+  font-size: 42px;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-title);
   color: #fff;
+}
+.stat-n::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin-top: 10px;
+  background: var(--brand-accent);
+  border-radius: 2px;
 }
 .stat-l {
   font-family: var(--font-ui);
@@ -174,31 +209,29 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
-  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 10px;
 }
 
 @media (max-width: 992px) {
   .splash-content {
     grid-template-columns: 1fr;
-    gap: 40px;
-    text-align: center;
+    gap: 44px;
+    text-align: left;
+    padding-top: 108px;
   }
-  
   .session-card {
-    margin: 0 auto;
-    max-width: 420px;
+    max-width: 460px;
   }
 }
 
 @media (max-width: 640px) {
   .splash {
-    min-height: 580px;
-    padding-top: 80px;
+    min-height: 640px;
   }
-  
-  .cta-row {
-    flex-direction: column;
-    align-items: center;
+  .splash-content {
+    padding: 96px var(--container-pad) 72px;
   }
+  .lbracket { display: none; }
+  .cta-row .pill { flex: 1 1 auto; justify-content: center; }
 }

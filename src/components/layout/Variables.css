@@ -1,42 +1,108 @@
-/* =============================================
-   VARIABLES CSS GLOBALES - ATIGROUPE
-   ============================================= */
+/* =============================================================
+   ATIGROUPE · Design tokens (source unique de vérité)
+   ─────────────────────────────────────────────────────────────
+   Direction : éditorial industriel.
+     • Pétrole profond dominant + accent ocre (hi-vis / latérite)
+     • Typo  : Bricolage Grotesque (display) · Archivo (UI)
+               · Fraunces (corps + italiques éditoriales)
+     • Motifs : blueprint grid, L-brackets, grain, cube isométrique
+   Ce fichier est importé par tous les composants de layout ; il
+   fait autorité sur les tokens (le :root de index.css est neutre).
+   ============================================================= */
 
 :root {
-  /* ── Couleurs principales ───────────────────── */
-  --brand-accent: #e67e22;
+  /* ── Palette pétrole (marque) ───────────────────────────── */
+  --ati-petrol-950: #08262f;
   --ati-petrol-900: #0d3a4a;
-  --ati-petrol-700: #1e5a6f;
-  --ati-petrol-300: #7ba5b5;
-  --ati-surface-2: #f8f9fa;
-  --ati-border: #e2e8f0;
-  --ati-rule: #cbd5e1;
-  --ati-muted: #64748b;
-  --ati-ink: #0f172a;
+  --ati-petrol-800: #124e63;
+  --ati-petrol-700: #1a5f7a;
+  --ati-petrol-500: #3b6b7d;
+  --ati-petrol-300: #7ba0ac;
+  --ati-petrol-200: #b7d0d7;
+  --ati-petrol-100: #e4eef1;
 
-  /* ── Typographie ────────────────────────────── */
-  --font-display: 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-ui: 'Inter', system-ui, sans-serif;
+  /* ── Accent ocre / amber (chantier) ─────────────────────── */
+  --brand-accent: #d97f2e;
+  --brand-accent-deep: #b5611b;
+  --brand-accent-soft: #f3c78e;
 
-  /* ── Espacements ────────────────────────────── */
-  --container-pad: clamp(24px, 5vw, 80px);
-  --section-pad: 80px;
+  /* ── Neutres — papier chaud ─────────────────────────────── */
+  --ati-ink: #17242a;
+  --ati-ink-soft: #40525a;
+  --ati-muted: #6c7f86;
+  --ati-border: #e4ded2;
+  --ati-rule: #efeadf;
+  --ati-surface: #ffffff;
+  --ati-surface-2: #f6f2ea;
 
-  /* ── Ombres ─────────────────────────────────── */
-  --shadow-header: 0 2px 12px rgba(13, 58, 74, 0.08);
-  --shadow-tile-hover: 0 20px 25px -5px rgb(13 58 74 / 0.1), 
-                       0 8px 10px -6px rgb(13 58 74 / 0.1);
+  /* ── Typographie ────────────────────────────────────────── */
+  --font-display: 'Bricolage Grotesque', 'Archivo', system-ui, sans-serif;
+  --font-ui: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Fraunces', Georgia, 'Times New Roman', serif;
 
-  /* ── Transitions centralisées ───────────────── */
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-medium: 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-  --transition-slow: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* ── Tracking ───────────────────────────────────────────── */
+  --tracking-mega:  0.28em;
+  --tracking-wide:  0.16em;
+  --tracking-snug:  0.05em;
+  --tracking-tight: -0.02em;
+  --tracking-title: -0.03em;
 
-  /* ── Overlay ────────────────────────────────── */
+  /* ── Rythme / conteneur ─────────────────────────────────── */
+  --container-pad: clamp(24px, 5vw, 64px);
+  --container-max: 1320px;
+  --section-pad: clamp(64px, 9vw, 110px);
+
+  /* ── Élévation (teintée pétrole) ────────────────────────── */
+  --shadow-tile:       0 4px 16px rgba(13, 58, 74, 0.08);
+  --shadow-tile-hover: 0 26px 48px -18px rgba(13, 58, 74, 0.28);
+  --shadow-header:     0 1px 0 rgba(13, 58, 74, 0.06),
+                       0 14px 34px -24px rgba(13, 58, 74, 0.35);
+  --shadow-card:       0 18px 40px -24px rgba(8, 38, 47, 0.45);
+
+  /* ── Transitions ────────────────────────────────────────── */
+  --transition-fast:   0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 0.32s cubic-bezier(0.34, 1.2, 0.64, 1);
+  --transition-slow:   0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+
+  /* ── Overlay pétrole (signature hero) ───────────────────── */
   --overlay-petrol: linear-gradient(
-    to bottom,
-    rgba(13, 58, 74, 0.65),
-    rgba(13, 58, 74, 0.85)
+    175deg,
+    rgba(8, 38, 47, 0.52) 0%,
+    rgba(8, 38, 47, 0.74) 55%,
+    rgba(8, 38, 47, 0.88) 100%
   );
+
+  /* ── Motif blueprint (grille technique) ─────────────────── */
+  --blueprint-line: rgba(26, 95, 122, 0.06);
+  --blueprint-size: 34px;
+}
+
+/* Motif blueprint réutilisable — grille millimétrée discrète. */
+.bg-blueprint {
+  background-image:
+    linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+  background-size: var(--blueprint-size) var(--blueprint-size);
+}
+
+/* Grain fixe et non-interactif (atmosphère chantier). */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

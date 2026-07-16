@@ -3,40 +3,44 @@
 .domain-rail {
   display: flex;
   align-items: stretch;
-  background: #fff;
-  border-top: 1px solid var(--ati-border);
-  border-bottom: 1px solid var(--ati-border);
+  background: var(--ati-petrol-900);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  box-shadow: var(--shadow-card);
 }
 .domain-btn {
   flex: 1;
   background: transparent;
   border: none;
-  padding: 22px 24px;
+  padding: 20px 22px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: 12px;
   cursor: pointer;
   font-family: var(--font-ui);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ati-petrol-300);
-  border-right: 1px solid var(--ati-border);
+  color: rgba(255, 255, 255, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
-  transition: color .2s, background .2s;
+  transition: color .25s, background .25s;
 }
 .domain-btn:last-child { border-right: none; }
-.domain-btn:hover { color: var(--ati-petrol-700); }
+.domain-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
 .domain-btn.is-active {
-  color: var(--ati-petrol-900);
-  background: var(--ati-surface-2);
+  color: #fff;
+  background: rgba(217, 127, 46, 0.14);
 }
 .domain-btn.is-active::after {
   content: "";
   position: absolute;
   left: 0; right: 0;
-  bottom: -1px;
+  bottom: 0;
   height: 3px;
   background: var(--brand-accent);
 }
@@ -45,8 +49,11 @@
 /* ── 10. FORMATIONS GRID ────────────────────────────────────── */
 
 .formations {
-  padding: 80px var(--container-pad);
+  padding: var(--section-pad) var(--container-pad);
+  max-width: var(--container-max);
+  margin: 0 auto;
 }
+.formations .domain-rail { margin-bottom: 44px; }
 .formations-head {
   display: flex;
   align-items: flex-end;
@@ -58,37 +65,46 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .formations-count {
   font-family: var(--font-body);
   font-style: italic;
   color: var(--ati-muted);
   font-size: 16px;
+  white-space: nowrap;
+}
+.formations-count span {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--brand-accent);
 }
 
 .formations-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr); /* ← change 4 → 3 pour 3 colonnes */
-  gap: 16px;
+  gap: 18px;
 }
 
-/* — Tuile (V5 style adapté Aticube) — */
+/* — Tuile — */
 .tile {
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 10px;
+  background: var(--ati-surface);
   border: 1px solid var(--ati-border);
   aspect-ratio: 1;
   cursor: pointer;
-  transition: transform .25s cubic-bezier(.33,0,.2,1),
-              box-shadow .25s, border-color .25s;
+  box-shadow: var(--shadow-tile);
+  transition: transform .3s cubic-bezier(.33,0,.2,1),
+              box-shadow .3s, border-color .3s;
 }
 .tile:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-tile-hover);
-  border-color: var(--ati-petrol-200);
+  border-color: var(--brand-accent-soft);
 }
 
 .tile-num {
@@ -134,7 +150,7 @@
 .tile-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(13, 58, 74, 0.94);
+  background: linear-gradient(165deg, rgba(18, 78, 99, 0.97), rgba(8, 38, 47, 0.98));
   opacity: 0;
   display: flex;
   flex-direction: column;
@@ -142,9 +158,17 @@
   justify-content: center;
   gap: 10px;
   padding: 20px;
-  transition: opacity .25s;
+  transition: opacity .28s;
 }
 .tile:hover .tile-overlay { opacity: 1; }
+.tile-overlay::before {
+  content: "";
+  position: absolute;
+  top: 14px; left: 14px; right: 14px; bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  pointer-events: none;
+}
 
 .tile-overlay-title {
   font-family: var(--font-display);
@@ -230,3 +254,25 @@
 .tile:nth-child(2) { transition-delay: 0.2s; }
 .tile:nth-child(3) { transition-delay: 0.3s; }
 .tile:nth-child(4) { transition-delay: 0.4s; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .formations-grid { grid-template-columns: repeat(3, 1fr); }
+  .domain-btn { font-size: 11px; padding: 18px 14px; letter-spacing: 0.14em; }
+}
+
+@media (max-width: 720px) {
+  .formations-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .formations-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .domain-rail { border-radius: 10px; }
+  .domain-btn span { display: none; }
+  .domain-btn { padding: 18px 10px; gap: 0; }
+}
+
+@media (max-width: 420px) {
+  .formations-grid { grid-template-columns: 1fr 1fr; }
+}
