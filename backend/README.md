@@ -2,6 +2,15 @@
 
 Architecture microservices issue du cahier des charges Groupe BASAN v1.1 :
 
+> **Interface web incluse** : le service `contracts-api` sert aussi un portail web
+> complet en **vues CodeIgniter + JavaScript vanilla** (aucun framework front,
+> aucune dépendance, pas de build) sur `http://localhost:8000/`.
+> Écrans : login/inscription, tableaux de bord par profil, contrats (liste,
+> création en 3 étapes, détail, versions + diff, validations), bibliothèque de
+> modèles/clauses, calendrier des échéances, notifications, administration
+> (utilisateurs, workflows, alertes, imports/exports, logs & audits).
+> Sources : `app/Views/portal.php` + `public/assets/{css,js}`.
+
 ```
                         ┌──────────────────────┐
    Frontend React ────► │  contracts-api        │  CodeIgniter 4 (PHP 8.3)
