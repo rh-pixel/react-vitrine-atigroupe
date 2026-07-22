@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: basan-postgres
+    environment:
+      POSTGRES_DB: basan_contracts
+      POSTGRES_USER: basan
+      POSTGRES_PASSWORD: basan
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U basan -d basan_contracts"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  contracts-api:
+    build: ./contracts-api
+    container_name: basan-contracts-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CI_ENVIRONMENT: development
+      app.baseURL: http://localhost:8000/
+      database.default.hostname: postgres
+      database.default.database: basan_contracts
+      database.default.username: basan
+      database.default.password: basan
+      database.default.DBDriver: Postgre
+      database.default.port: 5432
+      JWT_SECRET: change-me-with-a-long-random-secret
+      DATA_SERVICE_URL: http://data-service:8001
+      SERVICE_TOKEN: change-me-shared-service-token
+    ports:
+      - "8000:8000"
+    volumes:
+      - contracts_uploads:/var/www/app/writable/uploads
+
+  data-service:
+    build: ./data-service
+    container_name: basan-data-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://basan:basan@postgres:5432/basan_contracts
+      SERVICE_TOKEN: change-me-shared-service-token
+      MAX_UPLOAD_MB: 25
+    ports:
+      - "8001:8001"
+
+volumes:
+  pgdata:
+  contracts_uploads:
